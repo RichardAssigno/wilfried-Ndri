@@ -1,0 +1,60 @@
+@layer theme, base, components, utilities;
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities);
+@source '../views/admin';
+@source '../views/components/admin';
+
+/* Layout and utilities retained for existing SOPHIS forms; theme from SGI. */
+.admin-shell { font-family: 'Source Sans Pro', sans-serif; }
+.admin-shell svg { display: inline-block; vertical-align: middle; }
+.admin-shell a { text-decoration: none; }
+.admin-shell button { cursor: pointer; }
+.admin-shell button:not(.btn) { border: 0; }
+.admin-shell #admin-user-toggle,.admin-shell #admin-collapse-toggle,.admin-shell #admin-sidebar-toggle { background: transparent; }
+.admin-shell #admin-sidebar-head p { color: #515253; }
+.admin-shell #admin-sidebar-head { gap: 8px; padding: 12px; }
+.admin-shell #admin-sidebar-head .admin-collapse-hide { flex: 1; }
+.admin-shell #admin-sidebar-head p:first-child { font-size: 12px; letter-spacing: .02em; }
+.admin-shell #admin-sidebar-head p:last-child { font-size: 9px; letter-spacing: .06em; }
+.admin-shell .admin-stat-card,.admin-shell .card.d-block { padding: 20px; }
+.admin-shell p { margin-bottom: 0; }
+.admin-shell .admin-sidebar { top: 55px; width: 220px; background: #fff; color: #515253; box-shadow: 1px 0 0 #dbe0e6; }
+.admin-shell #admin-sidebar-head { height: 70px; border-bottom: 1px solid #edf1f2; }
+.admin-shell .admin-logo { box-shadow: none; }
+.admin-shell .admin-sidebar [class*='text-indigo-'] { color: #8394a9; }
+.admin-shell .admin-nav-label { color: #919da8; font-size: 12px; font-weight: 400; letter-spacing: .03em; }
+.admin-shell .admin-nav-link { color: #515253; border-radius: 0; font-size: 14px; font-weight: 400; padding: 12px 15px; }
+.admin-shell .admin-nav-link:hover,.admin-shell .admin-nav-link.active { color: #23b7e5; background: #f5f7fa; box-shadow: inset 3px 0 #23b7e5; }
+.admin-shell #admin-menu-search { background: #fff; color: #495057; border: 1px solid #dde6e9; border-radius: 4px; }
+.admin-shell #admin-menu-search::placeholder { color: #909fa7; }
+.admin-shell .admin-header { position: fixed; inset: 0 0 auto; height: 55px; background: linear-gradient(90deg,#23b7e5,#51c6ea); color: white; border: 0; box-shadow: none; z-index: 60; }
+.admin-shell .admin-header h1,.admin-shell .admin-header strong,.admin-shell .admin-header small,.admin-shell .admin-header button,.admin-shell .admin-header p { color: white; }
+.admin-shell #admin-user-menu strong,.admin-shell #admin-user-menu button { color: #515253; }
+.admin-shell .admin-main { padding-top: 55px; }
+.admin-shell .content-wrapper { padding: 20px; }
+.admin-shell .admin-nav-link svg { width: 18px; height: 18px; }
+.admin-shell .admin-header h1 { font-size: 17px; }
+.admin-shell .admin-header p { display: none; }
+.admin-shell .admin-header button:hover { background: rgba(255,255,255,.1); }
+.admin-shell #admin-user-menu a { color: #515253; }
+.admin-shell .admin-modal-panel { border-radius: .8rem; }
+.admin-shell .admin-modal-panel > header { background: #f8fbff; }
+.admin-shell .admin-table-wrap { border: 0; border-radius: .7rem; box-shadow: var(--logement-shadow); background: white; padding: 1rem 1.35rem; }
+.admin-shell table.table { margin-bottom: 0; }
+.admin-shell table.table th { background: #f7f9fc; color: #647382; font-size: .75rem; letter-spacing: .04em; }
+.admin-shell [class~='text-indigo-600'],.admin-shell [class~='text-indigo-700'] { color: #4a89dc; }
+.admin-shell [class~='bg-indigo-600'] { background: #4a89dc; }
+.admin-shell .form-control { height: auto; min-height: 38px; font-size: .875rem; }
+.admin-shell .form-control:focus { border-color: #4a89dc; box-shadow: 0 0 0 .2rem rgba(74,137,220,.15); }
+.admin-shell .btn { font-size: .85rem; }
+.admin-shell .btn-primary { background: #4a89dc; border-color: #4a89dc; }
+.admin-shell .btn-primary:hover { background: #2f73ca; border-color: #2f73ca; }
+.admin-shell .admin-stat-card { border: 0; border-radius: .75rem; box-shadow: var(--logement-shadow); }
+.admin-login { min-height: 100vh; display: grid; place-items: center; padding: 24px; }
+.admin-login-panel { width: 100%; max-width: 380px; }
+.admin-login-brand { padding: 24px; background: #23b7e5; text-align: center; color: white; }
+.admin-login-brand img { max-height: 64px; max-width: 180px; background: white; padding: 6px; border-radius: 4px; }
+@media(min-width:1024px) { .admin-shell .admin-main { margin-left:220px; } .admin-shell.admin-sidebar-collapsed .admin-sidebar { width:70px; } .admin-shell.admin-sidebar-collapsed .admin-main { margin-left:70px; } }
+@media(max-width:1023px) { .admin-shell .admin-main { margin-left:0; } }
+@media(max-width:767px) { .admin-shell .content-wrapper { padding:15px; } }
+@media print { .admin-shell .admin-main { padding-top:0; margin:0; } }

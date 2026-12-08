@@ -1,0 +1,2 @@
+import CollectionCard from './CollectionCard';
+export default function CollectionGrid({modeles,loading}){if(loading)return <div className="loading-grid">{[1,2,3].map(i=><div className="skeleton" key={i}/>)}</div>;if(!modeles.length)return <div className="empty-state">Aucune création dans cette catégorie pour le moment.</div>;return <div className="collection-grid">{modeles.map((m,i)=><CollectionCard modele={m} index={i} key={m.id}/>)}</div>}

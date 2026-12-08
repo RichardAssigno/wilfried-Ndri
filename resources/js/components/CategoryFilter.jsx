@@ -1,0 +1,1 @@
+export default function CategoryFilter({categories,active,onChange}){return <div className="filters"><button className={!active?'active':''} onClick={()=>onChange('')}>Tout voir</button>{categories.map(c=><button key={c.id} className={active===c.slug?'active':''} onClick={()=>onChange(c.slug)}>{c.libelle}</button>)}</div>}

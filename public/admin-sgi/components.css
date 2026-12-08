@@ -1,0 +1,74 @@
+/* Structure and proportions of SGI logements CRUD pages. */
+.admin-shell .sgi-list-panel { padding:0; display:block; }
+.admin-shell .sgi-list-panel .logement-crud-header { margin:0; }
+.admin-shell .sgi-list-panel .logement-crud-header h2 { font-size:1.08rem; }
+.admin-shell .sgi-filters { display:flex; flex-wrap:wrap; align-items:end; gap:12px; padding:18px 24px; border-bottom:1px solid #edf0f4; background:#fff; }
+.admin-shell .sgi-filters .form-group { margin:0; min-width:170px; flex:1; }
+.admin-shell .sgi-filters label { display:block; color:#647382; font-size:12px; margin-bottom:6px; }
+.admin-shell .sgi-filters .sgi-search { flex:2; }
+.admin-shell .sgi-filters .btn { min-height:38px; }
+.admin-shell .sgi-table { font-size:13px; }
+.admin-shell .sgi-table th,.admin-shell .sgi-table td { padding:13px 12px; vertical-align:middle; border-top:1px solid #edf0f4; }
+.admin-shell .sgi-table thead th { padding:13px 12px; text-align:left; background:#f7f9fb; color:#687787; }
+.admin-shell .sgi-table th:last-child { text-align:right; }
+.admin-shell .sgi-table th:first-child { width:48px; text-align:center; }
+.admin-shell .sgi-table td:first-child { text-align:center; color:#909ba6; }
+.admin-shell .sgi-table td[colspan] { padding:40px 20px; text-align:center; }
+.admin-shell .sgi-table .logement-crud-icon { width:40px; height:40px; }
+.admin-shell .sgi-table .logement-crud-identity { min-width:190px; }
+.admin-shell .sgi-table .sgi-thumb { width:44px; height:48px; object-fit:cover; border:1px solid #e4e9ef; border-radius:6px; flex-shrink:0; }
+.admin-shell .sgi-excerpt { max-width:320px; color:#647382; }
+.admin-shell .sgi-row-actions { display:flex; align-items:center; justify-content:flex-end; gap:6px; white-space:nowrap; }
+.admin-shell .sgi-row-actions form { margin:0; }
+.admin-shell .sgi-row-actions .btn { display:inline-flex; align-items:center; justify-content:center; width:32px; height:32px; padding:0; border-radius:4px; font-size:12px; box-shadow:none; }
+.admin-shell .btn-outline-primary { color:#4a89dc; border:1px solid #4a89dc; background:transparent; }
+.admin-shell .btn-outline-primary:hover { color:#fff; background:#4a89dc; }
+.admin-shell .btn-outline-danger { color:#dc3545; border:1px solid #dc3545; background:transparent; }
+.admin-shell .btn-outline-danger:hover { color:#fff; background:#dc3545; }
+.admin-shell .btn-outline-secondary { color:#6c757d; border:1px solid #cdd5dc; background:transparent; }
+.admin-shell .btn-outline-secondary:hover { background:#f1f5f9; }
+.admin-shell .btn-light { background:#f3f6f9; color:#536575; border:1px solid #dfe5eb; }
+.admin-shell .sgi-badge { gap:5px; font-size:11px; text-transform:none; white-space:nowrap; }
+.admin-shell .sgi-badge-success { background:#eaf8f0; color:#278556; }
+.admin-shell .sgi-badge-warning { background:#fff5df; color:#a87718; }
+.admin-shell .sgi-badge-muted { background:#eef2f5; color:#788692; }
+.admin-shell .sgi-table-footer { display:flex; justify-content:space-between; align-items:center; gap:16px; padding:16px 24px 22px; color:#7b8794; font-size:12px; }
+.admin-shell .sgi-table-footer .pagination { display:flex; gap:0; padding:0; list-style:none; }
+.admin-shell .sgi-table-footer .page-link { padding:7px 12px; border:1px solid #dfe5eb; font-size:12px; }
+.admin-shell .sgi-form-card { display:block; padding:22px; margin-bottom:20px; }
+.admin-shell .sgi-form-heading { background:#edf7ff; border:1px solid #d8eafb; border-radius:6px; padding:13px 16px; margin-bottom:22px; color:#42637c; }
+.admin-shell .sgi-form-heading h2 { margin:0 0 5px; font-size:14px; font-weight:600; }
+.admin-shell .sgi-form-heading p { font-size:12px; margin:0; color:#647d92; }
+.admin-shell .sgi-field { margin-bottom:18px; }
+.admin-shell .sgi-field > label { display:block; margin-bottom:7px; color:#425466; font-size:13px; font-weight:600; }
+.admin-shell .sgi-field .form-control,.admin-shell .sgi-filters .form-control { display:block; width:100%; background:#fff; padding:8px 12px; border:1px solid #d9e1e8; border-radius:5px; min-height:40px; line-height:1.5; font-size:13px; }
+.admin-shell .sgi-field .is-invalid { border-color:#dc3545; }
+.admin-shell .invalid-feedback { display:block; color:#dc3545; font-size:12px; }
+.admin-shell .sgi-form-actions { display:flex; justify-content:flex-end; gap:10px; border-top:1px solid #e4ebf3; padding-top:18px; margin-top:22px; }
+.admin-shell form[data-admin-form] input[type=checkbox] { accent-color:#4a89dc; width:16px; height:16px; }
+.admin-shell form[data-admin-form] input[type=file] { border:1px dashed #d9e1e8; padding:10px; border-radius:5px; background:#f8fbff; }
+.admin-shell .modal { z-index:1060; }
+.modal-backdrop { z-index:1050; }
+.admin-shell #admin-confirm { z-index:1080; }
+.sgi-confirm-backdrop { z-index:1070; }
+.admin-shell .modal-dialog { margin:1.75rem auto; }
+.admin-shell .modal-dialog.modal-xl { max-width:1100px; }
+.admin-shell .modal-dialog.modal-lg { max-width:800px; }
+.admin-shell .modal-header .close { background:none; color:#8394a9; font-size:25px; opacity:1; margin:-8px -5px -8px 12px; padding:8px; }
+.admin-shell .modal-header h5 { font-size:16px; }
+.admin-shell .modal-body { overflow-y:auto; overflow-x:hidden; padding:22px; }
+.admin-shell .modal-footer { background:#fafbfd; border-top:1px solid #e4ebf3; padding:14px 22px; display:flex; justify-content:flex-end; gap:8px; }
+.admin-shell .modal-footer .btn { margin:0; }
+.admin-shell .modal-body .sgi-form-card { border:0; box-shadow:none; border-radius:0; padding:0; background:transparent; }
+.admin-shell .modal-body form { max-width:none; }
+.admin-shell .modal-body .sgi-form-heading { margin-top:0; }
+.admin-shell .modal-body .content-heading { display:none; }
+.admin-shell .logement-crud-modal-title > span { width:42px; height:42px; justify-content:center; }
+.admin-shell .modal .select2-container { width:100%!important; }
+.admin-shell .select2-container--bootstrap4 .select2-selection { border-color:#d9e1e8; min-height:40px; border-radius:5px; font-size:13px; }
+.admin-shell .select2-container--bootstrap4 .select2-selection--single .select2-selection__rendered { line-height:38px; color:#425466; }
+.admin-shell .admin-toasts { position:fixed; right:20px; top:72px; z-index:1100; width:min(360px,calc(100vw - 40px)); }
+.admin-shell .admin-toast { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; box-shadow:0 5px 18px #1e2d4115; padding:14px 18px; font-size:13px; }
+.admin-shell .sgi-loading { display:flex; min-height:160px; justify-content:center; align-items:center; gap:12px; color:#7b8794; }
+@media(max-width:767px) { .admin-shell .modal-dialog,.admin-shell .modal-dialog.modal-lg,.admin-shell .modal-dialog.modal-xl { max-width:calc(100% - 20px); margin:10px auto; } .admin-shell .logement-crud-modal .modal-body { max-height:calc(100dvh - 180px); padding:16px; } .admin-shell .sgi-table { min-width:700px; } .admin-shell .sgi-table-footer { flex-wrap:wrap; } .admin-shell .sgi-filters { padding:16px; } }
+@media print { body.modal-open .admin-main { display:none; } body.modal-open #admin-modal { position:static; overflow:visible; } body.modal-open .modal-dialog { max-width:none!important; } body.modal-open .modal-body { max-height:none!important; overflow:visible!important; } .modal-footer,.modal-header .close,.modal-backdrop { display:none!important; } }

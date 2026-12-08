@@ -1,0 +1,21 @@
+/* Bootstrap DataTables controls, sized like the SGI logements screens. */
+.admin-shell .sgi-datatable-wrap { padding:1rem 1.35rem 1.3rem; }
+.admin-shell .sgi-datatable-wrap .dataTables_wrapper { min-width:0; }
+.admin-shell .dataTables_wrapper > .row { display:flex; flex-wrap:wrap; margin-left:-8px; margin-right:-8px; }
+.admin-shell .dataTables_wrapper > .row > [class*="col-"] { padding-left:8px; padding-right:8px; }
+.admin-shell .dataTables_wrapper label { font-size:13px; color:#647382; font-weight:400; }
+.admin-shell .dataTables_wrapper .dataTables_length select { display:inline-block; width:auto; min-height:36px; margin:0 6px; }
+.admin-shell .dataTables_wrapper .dataTables_filter input { display:inline-block; width:220px; min-height:36px; margin-left:8px; }
+.admin-shell .dataTables_wrapper .dataTables_info { font-size:12px; }
+.admin-shell .dataTables_wrapper .pagination { display:flex; list-style:none; gap:0; padding:0; }
+.admin-shell .dataTables_wrapper .page-link { padding:7px 12px; font-size:12px; border:1px solid #dfe5eb; }
+.admin-shell .dataTables_wrapper .page-item.disabled .page-link { color:#a4adb5; background:#fafbfc; }
+.admin-shell table.dataTable thead th.sorting,.admin-shell table.dataTable thead th.sorting_asc,.admin-shell table.dataTable thead th.sorting_desc { padding-right:30px; cursor:pointer; }
+.admin-shell .dataTables_wrapper .table-responsive { width:100%; margin-top:4px; }
+@media(max-width:767px) {
+    .admin-shell .dataTables_wrapper .dataTables_length,.admin-shell .dataTables_wrapper .dataTables_filter { text-align:left; }
+    .admin-shell .dataTables_wrapper .dataTables_filter input { width:calc(100% - 95px); }
+    .admin-shell .dataTables_wrapper .dataTables_filter label { width:100%; }
+    .admin-shell .dataTables_wrapper .dataTables_paginate ul.pagination { flex-wrap:wrap; justify-content:flex-start; }
+    .admin-shell .dataTables_wrapper .dataTables_info { text-align:left; }
+}

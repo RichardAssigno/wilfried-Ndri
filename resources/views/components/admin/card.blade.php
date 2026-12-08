@@ -1,0 +1,1 @@
+<div {{ $attributes->merge(['class'=>'card logement-crud-panel sgi-form-card']) }}>{{ $slot }}</div>

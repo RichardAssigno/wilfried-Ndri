@@ -1,0 +1,3 @@
+import { Quote } from 'lucide-react';
+const notes=[['« Une écoute rare et une coupe qui tombe parfaitement. Je me suis sentie unique du premier essayage au grand jour. »','Aïcha K.','Mariée, Abidjan'],['« SOPHIS a transformé mon idée en une tenue forte, précise, qui me ressemble vraiment. »','Yann M.','Entrepreneur']];
+export default function TestimonialSection(){return <section className="section testimonials"><div className="container"><p className="eyebrow">Le mot de nos clients</p><div className="testimonial-grid">{notes.map(([q,n,r])=><blockquote key={n}><Quote/><p>{q}</p><footer><strong>{n}</strong><span>{r}</span></footer></blockquote>)}</div></div></section>}

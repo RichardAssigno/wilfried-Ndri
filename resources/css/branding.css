@@ -1,0 +1,33 @@
+.brand-logo {
+  width: 96px;
+  height: 66px;
+  justify-content: center;
+}
+
+.brand-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: left center;
+  border-radius: 4px;
+}
+
+.site-header.is-scrolled .brand-logo {
+  height: 54px;
+}
+
+.footer .brand-logo {
+  width: 150px;
+  height: 112px;
+}
+
+@media (max-width: 900px) {
+  .brand-logo {
+    width: 82px;
+    height: 58px;
+  }
+
+  .site-header.is-scrolled .brand-logo {
+    height: 48px;
+  }
+}

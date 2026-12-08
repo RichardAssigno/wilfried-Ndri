@@ -1,0 +1,2 @@
+import { ArrowUpRight } from 'lucide-react'; import { Link } from 'react-router-dom';
+export default function ContactSection(){return <section className="contact-cta"><div><p className="eyebrow light">Votre pièce commence ici</p><h2>Imaginons ensemble<br/><em>votre prochaine silhouette.</em></h2></div><Link to="/commande" className="circle-link">Parler de<br/>votre projet <ArrowUpRight/></Link></section>}

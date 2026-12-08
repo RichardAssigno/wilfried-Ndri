@@ -1,0 +1,5 @@
+import { ArrowUpRight } from 'lucide-react'; import { Link } from 'react-router-dom';
+export default function AboutSection(){return <section id="maison" className="section about-section"><div className="container about-grid">
+  <div><p className="eyebrow">La maison</p><h2>Créer une présence,<br/>pas simplement <em>un vêtement.</em></h2></div>
+  <div className="about-copy"><p>SOPHIS Officiel imagine une mode qui parle avant les mots. Chaque pièce naît d’une rencontre entre la précision du modélisme, la richesse des matières et une vision profondément ivoirienne du style.</p><p>Du premier trait à la dernière finition, l’atelier compose des silhouettes singulières, pensées pour celles et ceux qui veulent porter leur identité avec assurance.</p><Link className="text-link" to="/a-propos">Découvrir notre histoire <ArrowUpRight size={16}/></Link></div>
+</div><div className="values-row container"><div><strong>01</strong><span>Coupe<br/>d’exception</span></div><div><strong>02</strong><span>Matières<br/>choisies</span></div><div><strong>03</strong><span>Finitions<br/>main</span></div><div><strong>04</strong><span>Sur-mesure<br/>ivoirien</span></div></div></section>}

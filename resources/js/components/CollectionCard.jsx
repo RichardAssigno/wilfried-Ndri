@@ -1,0 +1,3 @@
+import { ArrowUpRight } from 'lucide-react'; import { Link } from 'react-router-dom';
+const money = v => v ? new Intl.NumberFormat('fr-FR').format(Number(v))+' FCFA' : 'Prix sur demande';
+export default function CollectionCard({modele,index=0}){return <article className="collection-card" style={{'--delay':`${index*70}ms`}}><Link to={`/collections/${modele.slug}`} className="card-image"><img src={modele.image_principale} alt={modele.nom}/><span>Voir le modèle <ArrowUpRight size={17}/></span></Link><div className="card-meta"><div><p>{modele.category?.libelle}</p><h3>{modele.nom}</h3></div><strong>{money(modele.prix)}</strong></div></article>}

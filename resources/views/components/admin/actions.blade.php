@@ -1,0 +1,6 @@
+@props(['resource','item','size'=>'modal-lg'])
+<div class="sgi-row-actions">
+<a href="{{ route('admin.'.$resource.'.edit',$item) }}" class="btn btn-outline-primary btn-sm" data-admin-modal data-modal-title="Modifier — {{ $item->nom ?? $item->libelle ?? $item->titre ?? 'Élément' }}" data-modal-size="{{ $size }}" title="Modifier" aria-label="Modifier"><i class="fas fa-pencil-alt" aria-hidden="true"></i></a>
+<form method="POST" action="{{ route('admin.'.$resource.'.toggle',$item) }}">@csrf @method('PATCH')<button class="btn btn-outline-secondary btn-sm" title="{{ $item->statut?'Désactiver':'Activer' }}" aria-label="{{ $item->statut?'Désactiver':'Activer' }}"><i class="fas {{ $item->statut?'fa-toggle-on':'fa-toggle-off' }}" aria-hidden="true"></i></button></form>
+<form method="POST" action="{{ route('admin.'.$resource.'.destroy',$item) }}" data-confirm>@csrf @method('DELETE')<button class="btn btn-outline-danger btn-sm" title="Supprimer" aria-label="Supprimer"><i class="fas fa-trash-alt" aria-hidden="true"></i></button></form>
+</div>
