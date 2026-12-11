@@ -59,9 +59,10 @@ class TemoignageController extends Controller
 
     public function toggle(Temoignage $temoignage)
     {
-        $temoignage->update(['statut' => ! $temoignage->statut]);
+        $active = ! $temoignage->statut;
+        $temoignage->update(['statut' => $active]);
 
-        return back()->with('success', 'Statut modifié.');
+        return back()->with('success', $active ? 'Témoignage activé.' : 'Témoignage désactivé.');
     }
 
     private function data(Request $r): array

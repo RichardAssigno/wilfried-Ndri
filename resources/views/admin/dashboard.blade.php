@@ -1,8 +1,136 @@
 @extends('admin.layouts.app')
-@section('title','Tableau de bord')
+@section('title', 'Tableau de bord')
+
+@push('head')
+    <link rel="stylesheet" href="{{ asset('admin-sgi/dashboard.css') }}?v={{ filemtime(public_path('admin-sgi/dashboard.css')) }}">
+@endpush
+
 @section('content')
-<div class="mb-6 flex flex-wrap items-end justify-between gap-4"><div><h2 class="text-xl font-bold text-slate-800">Bonjour, {{ Str::before(auth()->user()->name,' ') }} 👋</h2><p class="mt-1 text-sm text-slate-500">Voici un aperçu de l’activité de SOPHIS.</p></div><a href="{{ url('/') }}" target="_blank" class="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-4 py-2.5 text-xs font-semibold text-slate-600 shadow-sm hover:bg-slate-50">Voir le site public <span>↗</span></a></div>
-@php $cards=[['Modèles',$stats['modeles'],'bg-violet-50 text-violet-600','M4 16l5-5 7 7m-2-4 2-2 5 5M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z',route('admin.modeles.index')],['Commandes',$stats['commandes'],'bg-sky-50 text-sky-600','M9 12h6m-6 4h6M7 4h10a2 2 0 012 2v14l-3-2-2 2-2-2-2 2-3-2V6a2 2 0 012-2z',route('admin.commandes.index')],['Messages',$stats['contacts'],'bg-amber-50 text-amber-600','M3 8l8 5a2 2 0 002 0l8-5M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z',route('admin.contacts.index')],['Nouvelles commandes',$stats['nouvelles'],'bg-rose-50 text-rose-600','M12 8v4l3 3M21 12a9 9 0 11-18 0 9 9 0 0118 0z',route('admin.commandes.index',['statut'=>'nouvelle'])]]; @endphp
-<div class="grid grid-cols-2 gap-4 lg:grid-cols-4">@foreach($cards as [$label,$value,$color,$path,$url])<a href="{{ $url }}" class="admin-stat-card group rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"><div class="mb-4 flex items-center justify-between"><span class="grid h-11 w-11 place-items-center rounded-xl {{ $color }}"><svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="{{ $path }}"/></svg></span><svg class="h-4 w-4 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-indigo-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-width="2" d="M9 5l7 7-7 7"/></svg></div><p class="text-2xl font-bold text-slate-800">{{ number_format($value) }}</p><p class="mt-1 text-xs text-slate-500">{{ $label }}</p></a>@endforeach</div>
-<div class="mt-6 grid gap-5 xl:grid-cols-3"><x-admin.card><div class="mb-4 flex items-center justify-between"><h2 class="text-base font-semibold">Derniers modèles</h2><a href="{{ route('admin.modeles.index') }}" class="text-xs text-indigo-600">Tout voir</a></div><div class="space-y-1">@forelse($modeles as $item)<a href="{{ route('admin.modeles.edit',$item) }}" data-admin-modal data-modal-title="Modifier le modèle" data-modal-size="max-w-5xl" class="flex items-center justify-between rounded-lg px-2 py-3 hover:bg-slate-50"><span><strong class="block text-sm">{{ $item->nom }}</strong><small class="text-slate-400">{{ $item->category?->libelle }}</small></span><x-admin.badge :status="$item->statut"/></a>@empty<p class="py-8 text-center text-sm text-slate-400">Aucun modèle.</p>@endforelse</div></x-admin.card><x-admin.card><div class="mb-4 flex items-center justify-between"><h2 class="text-base font-semibold">Dernières commandes</h2><a href="{{ route('admin.commandes.index') }}" class="text-xs text-indigo-600">Tout voir</a></div><div class="space-y-1">@forelse($commandes as $item)<a href="{{ route('admin.commandes.show',$item) }}" class="flex items-center justify-between rounded-lg px-2 py-3 hover:bg-slate-50"><span><strong class="block text-sm">{{ $item->prenoms }} {{ $item->nom }}</strong><small class="text-slate-400">{{ $item->created_at->format('d/m/Y H:i') }}</small></span><x-admin.badge :status="$item->statut"/></a>@empty<p class="py-8 text-center text-sm text-slate-400">Aucune commande.</p>@endforelse</div></x-admin.card><x-admin.card><div class="mb-4 flex items-center justify-between"><h2 class="text-base font-semibold">Derniers messages</h2><a href="{{ route('admin.contacts.index') }}" class="text-xs text-indigo-600">Tout voir</a></div><div class="space-y-1">@forelse($contacts as $item)<a href="{{ route('admin.contacts.show',$item) }}" class="flex items-center justify-between rounded-lg px-2 py-3 hover:bg-slate-50"><span><strong class="block text-sm">{{ $item->nom }}</strong><small class="text-slate-400">{{ $item->sujet }}</small></span><x-admin.badge :status="$item->statut"/></a>@empty<p class="py-8 text-center text-sm text-slate-400">Aucun message.</p>@endforelse</div></x-admin.card></div>
+    @php
+        $etats = [
+            ['nouvelle', 'Nouvelles commandes', '#ff902b'],
+            ['en_traitement', 'En traitement', '#5b5fc7'],
+            ['confirmee', 'Commandes confirmées', '#27c24c'],
+            ['terminee', 'Commandes terminées', '#23b7e5'],
+            ['annulee', 'Commandes annulées', '#f05050'],
+        ];
+        $libelles = array_column($etats, 1, 0);
+        $couleurs = array_column($etats, 2, 0);
+    @endphp
+    <div class="sd-dashboard">
+        <div class="sg-guide-dashboard-link">
+            <div><strong>Vous utilisez l’application pour la première fois ?</strong><p>Le guide vous accompagne pas à pas pour publier vos créations et suivre vos clients.</p></div>
+            <a href="{{ route('admin.guide.index') }}">Ouvrir le guide <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+        </div>
+        <div class="sd-kpi-grid" aria-label="Indicateurs des commandes">
+            @foreach($etats as [$statut, $libelle, $couleur])
+                <a class="sd-kpi" style="--kpi-color: {{ $couleur }}" href="{{ route('admin.commandes.index', ['statut' => $statut]) }}">
+                    <div class="sd-kpi-label">{{ $libelle }}</div>
+                    <div class="sd-kpi-value">{{ number_format($compteurs[$statut] ?? 0, 0, ',', ' ') }}</div>
+                    <small>Consulter les commandes</small>
+                </a>
+            @endforeach
+            <div class="sd-kpi" style="--kpi-color: #7266ba">
+                <div class="sd-kpi-label">Commandes du mois</div>
+                <div class="sd-kpi-value">{{ number_format($mensuel, 0, ',', ' ') }}</div>
+                <small>{{ now()->locale('fr')->translatedFormat('F Y') }}</small>
+            </div>
+        </div>
+
+        <div class="sd-kpi-grid sd-kpi-grid--summary" aria-label="Statistiques de l’activité">
+            <a class="sd-kpi" style="--kpi-color: #5b5fc7" href="{{ route('admin.modeles.index') }}">
+                <div class="sd-kpi-label">Modèles publiés</div>
+                <div class="sd-kpi-value">{{ number_format($modelesPublies, 0, ',', ' ') }}</div>
+                <small>{{ number_format($totalModeles, 0, ',', ' ') }} modèle(s) dans le catalogue</small>
+            </a>
+            <a class="sd-kpi" style="--kpi-color: #23b7e5" href="{{ route('admin.commandes.index') }}">
+                <div class="sd-kpi-label">Total des commandes</div>
+                <div class="sd-kpi-value">{{ number_format($totalCommandes, 0, ',', ' ') }}</div>
+                <small>Depuis le début du suivi</small>
+            </a>
+            <div class="sd-kpi" style="--kpi-color: #27c24c">
+                <div class="sd-kpi-label">Taux de finalisation</div>
+                <div class="sd-kpi-value">{{ $tauxFinalisation === null ? '—' : number_format($tauxFinalisation, 1, ',', ' ').' %' }}</div>
+                <small>Part des commandes terminées</small>
+            </div>
+            <a class="sd-kpi" style="--kpi-color: #ff902b" href="{{ route('admin.contacts.index') }}">
+                <div class="sd-kpi-label">Messages non lus</div>
+                <div class="sd-kpi-value">{{ number_format($messagesNonLus, 0, ',', ' ') }}</div>
+                <small>Demandes de contact à consulter</small>
+            </a>
+        </div>
+
+        <div class="sd-panel-grid">
+            <section class="sd-dash-card" aria-labelledby="sd-evolution-title">
+                <header class="sd-card-header"><h2 id="sd-evolution-title">Évolution des commandes et des messages</h2><small>Six derniers mois · mois en cours arrêté à aujourd’hui</small></header>
+                <div class="sd-card-body">
+                    <div class="sd-chart-legend"><span><i class="sd-chart-dot sd-chart-dot--commandes" aria-hidden="true"></i>Commandes reçues</span><span><i class="sd-chart-dot sd-chart-dot--messages" aria-hidden="true"></i>Messages reçus</span></div>
+                    @if($evolution->sum('commandes') + $evolution->sum('messages') > 0)
+                        <div class="sd-month-chart" role="group" aria-label="Nombre de commandes et de messages reçus par mois">
+                            @foreach($evolution as $mois)
+                                <div class="sd-chart-month" role="group" aria-label="{{ $mois['libelle'] }} : {{ $mois['commandes'] }} commande(s), {{ $mois['messages'] }} message(s)">
+                                    <div class="sd-chart-bars">
+                                        <div class="sd-chart-series" title="{{ $mois['commandes'] }} commande(s)"><span>{{ $mois['commandes'] }}</span><i class="sd-chart-bar sd-chart-bar--commandes" style="height: {{ round($mois['commandes'] / $maximumEvolution * 160, 1) }}px" aria-hidden="true"></i></div>
+                                        <div class="sd-chart-series" title="{{ $mois['messages'] }} message(s)"><span>{{ $mois['messages'] }}</span><i class="sd-chart-bar sd-chart-bar--messages" style="height: {{ round($mois['messages'] / $maximumEvolution * 160, 1) }}px" aria-hidden="true"></i></div>
+                                    </div>
+                                    <div class="sd-chart-month-label">{{ $mois['libelle'] }}</div>
+                                </div>
+                            @endforeach
+                        </div>
+                    @else
+                        <p class="sd-dash-empty">Aucune commande ni aucun message sur cette période.</p>
+                    @endif
+                </div>
+            </section>
+            <section class="sd-dash-card" aria-labelledby="sd-status-title">
+                <header class="sd-card-header"><h2 id="sd-status-title">Répartition des commandes</h2><small>{{ number_format($totalCommandes, 0, ',', ' ') }} commande(s) au total</small></header>
+                <div class="sd-card-body">
+                    @foreach($etats as [$statut, $libelle, $couleur])
+                        <div class="sd-status-metric"><div><span>{{ $libelle }}</span><strong>{{ number_format($compteurs[$statut] ?? 0, 0, ',', ' ') }}</strong></div><div class="sd-metric-track"><span style="width: {{ $totalCommandes > 0 ? round(100 * ($compteurs[$statut] ?? 0) / $totalCommandes, 1) : 0 }}%; background: {{ $couleur }}"></span></div></div>
+                    @endforeach
+                    @if($attenteAncienne > 0)
+                        <p class="sd-dash-attente">{{ $attenteAncienne }} commande(s) nouvelle(s) ou en traitement depuis plus de 30 jours.</p>
+                    @endif
+                </div>
+            </section>
+        </div>
+
+        <div class="sd-panel-grid sd-panel-grid--recent">
+            <section class="sd-dash-card" aria-labelledby="sd-top-title">
+                <header class="sd-card-header"><h2 id="sd-top-title">Modèles les plus demandés</h2><small>Cinq premiers · toutes périodes</small></header>
+                <div class="sd-card-body">
+                    <ol class="sd-top-modeles">
+                        @forelse($topModeles as $modele)
+                            <li><span class="sd-top-rang">{{ $loop->iteration }}</span><a href="{{ route('admin.commandes.index', ['modele' => $modele->id]) }}">{{ $modele->nom }}</a><strong title="Nombre de commandes">{{ number_format($modele->commandes_count, 0, ',', ' ') }}</strong></li>
+                        @empty
+                            <li class="sd-dash-empty">Aucun modèle commandé pour le moment.</li>
+                        @endforelse
+                    </ol>
+                </div>
+            </section>
+            <section class="sd-dash-card" aria-labelledby="sd-recent-title">
+                <header class="sd-card-header sd-card-header--actions"><div><h2 id="sd-recent-title">Dernières commandes</h2><small>Dix dernières commandes reçues</small></div><a href="{{ route('admin.commandes.index') }}">Tout voir <span aria-hidden="true">→</span></a></header>
+                <div class="sd-table-container">
+                    <table id="sd-dashboard-recentes" class="table sd-table" aria-labelledby="sd-recent-title">
+                        <thead><tr><th scope="col">Commandée le</th><th scope="col">Client</th><th scope="col">Modèle</th><th scope="col">Statut</th><th scope="col">Actions</th></tr></thead>
+                        <tbody>
+                            @foreach($commandes as $commande)
+                                <tr>
+                                    <td data-order="{{ $commande->created_at->timestamp }}">{{ $commande->created_at->format('d/m/Y H:i') }}</td>
+                                    <td class="sd-cell-name">{{ $commande->prenoms }} {{ $commande->nom }}</td>
+                                    <td>{{ $commande->modele?->nom ?? 'Sur mesure' }}</td>
+                                    <td><span class="sd-status" style="--status-color: {{ $couleurs[$commande->statut] ?? '#7b7f93' }}"><i aria-hidden="true"></i>{{ $libelles[$commande->statut] ?? ucfirst(str_replace('_', ' ', $commande->statut)) }}</span></td>
+                                    <td><a class="sd-row-link" href="{{ route('admin.commandes.show', $commande) }}" data-admin-modal data-modal-title="Commande #{{ $commande->id }}" data-modal-size="modal-xl" aria-label="Ouvrir la commande #{{ $commande->id }}">Ouvrir</a></td>
+                                </tr>
+                            @endforeach
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+    </div>
 @endsection
+
+@push('scripts')
+    <script src="{{ asset('admin-sgi/dashboard.js') }}?v={{ filemtime(public_path('admin-sgi/dashboard.js')) }}" defer></script>
+@endpush

@@ -1,0 +1,16 @@
+/* The same summary and section cards as the order detail dialog. */
+.admin-shell .sgi-testimonial-form .sgi-order-summary { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.admin-shell .sgi-testimonial-fields { min-width: 0; padding: 16px; }
+.admin-shell .sgi-testimonial-fields > .sgi-field { margin-bottom: 0; }
+.admin-shell .sgi-testimonial-form .sgi-image-preview { min-height: 160px; }
+.admin-shell .sgi-testimonial-form .sgi-image-preview img { width: 136px; height: 136px; max-height: none; border: 3px solid #fff; border-radius: 50%; box-shadow: 0 3px 12px rgba(42, 61, 82, .1); object-fit: cover; }
+.admin-shell .sgi-testimonial-form .sgi-switch { align-items: flex-start; gap: 12px; }
+.admin-shell .sgi-testimonial-form .sgi-switch input { margin-top: 3px; }
+@media (max-width: 800px) {
+    .admin-shell .sgi-testimonial-form .sgi-order-summary-item:nth-child(2) { border-right: 1px solid #e3e8ed; }
+}
+@media (max-width: 575px) {
+    .admin-shell .sgi-testimonial-form .sgi-order-summary { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+    .admin-shell .sgi-testimonial-form .sgi-order-summary-item, .admin-shell .sgi-testimonial-form .sgi-order-summary-item:nth-child(2) { border-right: 0; }
+    .admin-shell .sgi-testimonial-fields { padding: 14px; }
+}

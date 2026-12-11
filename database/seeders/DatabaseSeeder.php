@@ -54,6 +54,6 @@ class DatabaseSeeder extends Seeder
             ModeleImage::updateOrCreate(['modeles_id' => $modele->id], ['image' => $data['image']]);
         }
 
-        $this->call([AdminUserSeeder::class, TestimonialSeeder::class, SettingSeeder::class, AboutSectionSeeder::class, AwardSeeder::class]);
+        $this->call([AdminUserSeeder::class, TestimonialSeeder::class, SettingSeeder::class, AboutSectionSeeder::class, AwardSeeder::class, InitialStylisteSeeder::class, InitialHeaderMediaSeeder::class]);
     }
 }

@@ -8,7 +8,6 @@ use App\Models\Modele;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
-use Illuminate\Validation\Rule;
 
 class ModeleController extends Controller
 {
@@ -21,7 +20,7 @@ class ModeleController extends Controller
             ->latest()
             ->get();
 
-        return view('admin.modeles.index', ['items' => $items, 'categories' => Category::orderBy('libelle')->get()]);
+        return view('admin.modeles.index', ['items' => $items]);
     }
 
     public function create()
@@ -66,18 +65,34 @@ class ModeleController extends Controller
 
     public function toggle(Modele $modele)
     {
-        $modele->update(['statut' => ! $modele->statut]);
+        $active = ! $modele->statut;
+        $modele->update(['statut' => $active]);
 
-        return back()->with('success', 'Statut modifié.');
+        return back()->with('success', $active ? 'Modèle activé.' : 'Modèle désactivé.');
     }
 
     private function data(Request $r, ?Modele $item = null): array
     {
-        $r->merge(['slug' => $r->slug ?: Str::slug($r->nom)]);
-        $d = $r->validate(['categories_id' => ['required', 'exists:categories,id'], 'nom' => ['required', 'string', 'max:180'], 'slug' => ['required', 'string', 'max:190', Rule::unique('modeles')->ignore($item)], 'description' => ['required', 'string'], 'prix' => ['nullable', 'numeric', 'min:0'], 'image_principale' => [$item ? 'nullable' : 'required', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'], 'delai_confection' => ['nullable', 'string', 'max:120'], 'matieres' => ['nullable', 'string', 'max:1000'], 'statut' => ['nullable', 'boolean']]);
+        $d = $r->validate(['categories_id' => ['required', 'exists:categories,id'], 'nom' => ['required', 'string', 'max:180'], 'description' => ['required', 'string'], 'prix' => ['nullable', 'numeric', 'min:0'], 'image_principale' => [$item ? 'nullable' : 'required', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'], 'delai_confection' => ['nullable', 'string', 'max:120'], 'matieres' => ['nullable', 'string', 'max:1000'], 'statut' => ['nullable', 'boolean']]);
         unset($d['image_principale']);
         $d['statut'] = $r->boolean('statut');
+        // Keep existing public URLs stable when editing a model.
+        $d['slug'] = $item?->slug ?: $this->generateSlug($d['nom']);
 
         return $d;
+    }
+
+    private function generateSlug(string $name): string
+    {
+        $base = Str::substr(Str::slug($name) ?: 'modele', 0, 180);
+        $slug = $base;
+        $suffix = 2;
+
+        // Soft-deleted models still reserve their slug through the DB unique index.
+        while (Modele::withTrashed()->where('slug', $slug)->exists()) {
+            $slug = $base.'-'.$suffix++;
+        }
+
+        return $slug;
     }
 }

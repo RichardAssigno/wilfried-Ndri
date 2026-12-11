@@ -5,11 +5,15 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\UpdateSiteSettingsRequest;
 use App\Models\Setting;
+use App\Models\HeaderMedia;
+use App\Support\PublicMedia;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\View\View;
+use Illuminate\Validation\ValidationException;
 use Throwable;
 
 class SettingController extends Controller
@@ -35,78 +39,90 @@ class SettingController extends Controller
         ]);
     }
 
-    public function update(UpdateSiteSettingsRequest $request): RedirectResponse
+    public function update(UpdateSiteSettingsRequest $request): RedirectResponse|JsonResponse
     {
-        foreach (self::FIELDS as $key => $label) {
-            Setting::updateOrCreate(
-                ['key' => $key],
-                [
-                    'value' => $request->input("values.$key"),
-                    'type' => in_array($key, ['about_text', 'victory_text', 'short_description'], true)
-                        ? 'textarea'
-                        : 'text',
-                ],
-            );
-        }
-
-        $this->replaceImageSetting($request, 'hero_image');
-
-        if ($request->hasFile('logo')) {
-            $this->replaceSharedLogo($request);
-        }
-
-        return back()->with('success', 'Paramètres enregistrés.');
-    }
-
-    private function replaceImageSetting(UpdateSiteSettingsRequest $request, string $key): void
-    {
-        if (! $request->hasFile($key)) {
-            return;
-        }
-
-        $newPath = $request->file($key)->store('settings', 'public');
-        $previousPath = Setting::where('key', $key)->value('value');
+        $images = [];
+        $previousPaths = collect();
 
         try {
-            Setting::updateOrCreate(
-                ['key' => $key],
-                ['value' => $newPath, 'type' => 'image'],
-            );
-        } catch (Throwable $exception) {
-            Storage::disk('public')->delete($newPath);
-            throw $exception;
-        }
+            // Upload before opening the transaction, so a slow disk does not hold DB locks.
+            foreach (['hero_image', 'logo'] as $key) {
+                if ($request->hasFile($key)) {
+                    $images[$key] = $this->storeImage($request, $key);
+                }
+            }
+            if (isset($images['logo'])) {
+                $images['favicon'] = $images['logo'];
+            }
 
-        $this->deleteManagedAssets(collect([$previousPath]), $newPath);
-    }
-
-    private function replaceSharedLogo(UpdateSiteSettingsRequest $request): void
-    {
-        $newPath = $request->file('logo')->store('settings', 'public');
-        $previousPaths = Setting::whereIn('key', ['logo', 'favicon'])->pluck('value');
-
-        try {
-            DB::transaction(function () use ($newPath): void {
-                foreach (['logo', 'favicon'] as $key) {
+            DB::transaction(function () use ($request, $images, &$previousPaths): void {
+                if (isset($images['hero_image'])) HeaderMedia::rememberCurrent();
+                $previousPaths = Setting::whereIn('key', array_keys($images))->pluck('value');
+                foreach (self::FIELDS as $key => $label) {
                     Setting::updateOrCreate(
                         ['key' => $key],
-                        ['value' => $newPath, 'type' => 'image'],
+                        [
+                            'value' => $request->input("values.$key"),
+                            'type' => in_array($key, ['about_text', 'victory_text', 'short_description'], true)
+                                ? 'textarea' : 'text',
+                        ],
                     );
+                }
+                foreach ($images as $key => $path) {
+                    Setting::updateOrCreate(['key' => $key], ['value' => $path, 'type' => 'image']);
+                    if ($key === 'hero_image') HeaderMedia::remember($path, 'image', $request->file($key)->getClientOriginalName());
                 }
             });
         } catch (Throwable $exception) {
-            Storage::disk('public')->delete($newPath);
+            $this->deleteManagedAssets(collect($images));
             throw $exception;
         }
 
-        $this->deleteManagedAssets($previousPaths, $newPath);
+        $this->deleteManagedAssets($previousPaths);
+
+        if ($request->expectsJson()) {
+            return response()->json([
+                'message' => 'Paramètres enregistrés.',
+                'images' => collect($images)->map(fn (string $path) => PublicMedia::url($path)),
+            ]);
+        }
+
+        return redirect()->route('admin.settings.edit')->with('success', 'Paramètres enregistrés.');
     }
 
-    private function deleteManagedAssets(Collection $paths, string $replacement): void
+    private function storeImage(UpdateSiteSettingsRequest $request, string $key): string
+    {
+        try {
+            $path = $request->file($key)->store('settings', 'public');
+            if (is_string($path) && $path !== '') {
+                return $path;
+            }
+        } catch (Throwable $exception) {
+            report($exception);
+        }
+
+        throw ValidationException::withMessages([
+            $key => 'Le serveur ne peut pas enregistrer cette image. Vérifiez l’espace disponible et les droits d’écriture du stockage.',
+        ]);
+    }
+
+    private function deleteManagedAssets(Collection $paths): void
     {
         $paths
-            ->filter(fn (?string $path) => $path && ! str_starts_with($path, '/') && $path !== $replacement)
+            ->filter(fn (?string $path) => $path && str_starts_with($path, 'settings/') && ! str_contains($path, '..'))
             ->unique()
-            ->each(fn (string $path) => Storage::disk('public')->delete($path));
+            ->each(function (string $path): void {
+                try {
+                    // A shared logo/favicon (or another setting) may still use this file.
+                    if (! Setting::where('value', $path)->exists() && ! HeaderMedia::withTrashed()->where('path', $path)->exists()) {
+                        if (! Storage::disk('public')->delete($path)) {
+                            report(new \RuntimeException('Unable to remove an obsolete settings image.'));
+                        }
+                    }
+                } catch (Throwable $exception) {
+                    // The save already succeeded; cleanup must not turn it into an upload error.
+                    report($exception);
+                }
+            });
     }
 }

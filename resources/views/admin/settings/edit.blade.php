@@ -1,47 +1,40 @@
 @extends('admin.layouts.app')
-
 @section('title', 'Paramètres du site')
-
 @section('content')
-<form method="POST" enctype="multipart/form-data" action="{{ route('admin.settings.update') }}">
+<form method="POST" enctype="multipart/form-data" action="{{ route('admin.settings.update') }}" class="sgi-form" data-settings-form>
     @csrf
-    <div class="grid gap-6 xl:grid-cols-3">
-        <x-admin.card class="space-y-5 xl:col-span-2">
-            <h2 class="font-serif text-2xl">Identité & coordonnées</h2>
-            @foreach($fields as $key => $label)
-                @php $value = $settings->get($key)?->value; @endphp
-                @if(in_array($key, ['short_description', 'about_text', 'victory_text']))
-                    <x-admin.textarea name="values[{{ $key }}]" :label="$label" :value="$value" rows="5"/>
-                @else
-                    <x-admin.input name="values[{{ $key }}]" :label="$label" :value="$value"/>
-                @endif
-            @endforeach
-            <x-admin.button type="submit" variant="gold">Enregistrer les paramètres</x-admin.button>
-        </x-admin.card>
-
-        <div class="space-y-6">
+    <div class="sgi-upload-progress" data-settings-status role="status" aria-live="polite" hidden></div>
+    <div class="sgi-form-layout">
+        <div class="sgi-form-stack">
             @foreach([
-                'hero_image' => ['Image hero', 'Image principale affichée derrière le contenu du hero.', 'object-cover'],
-                'logo' => ['Logo unique', 'Utilisé sur la vitrine, le back-office, la connexion admin et comme favicon.', 'object-contain bg-stone-50 p-3'],
-            ] as $key => [$label, $help, $previewClass])
-                <x-admin.card>
-                    <p class="mb-1 text-xs font-bold uppercase tracking-wider text-stone-500">{{ $label }}</p>
-                    <p class="mb-3 text-xs leading-5 text-stone-400">{{ $help }}</p>
-                    @php
-                        $value = $settings->get($key)?->value;
-                        $url = \App\Support\PublicMedia::url($value);
-                    @endphp
-                    @if($url)
-                        <img src="{{ $url }}" alt="" class="mb-4 h-40 w-full rounded-xl {{ $previewClass }}">
-                    @endif
-                    <input type="file" name="{{ $key }}" accept="image/jpeg,image/png,image/webp" class="text-sm">
-                    @error($key)
-                        <p class="mt-2 text-xs font-medium text-red-600">{{ $message }}</p>
-                    @enderror
-                    <p class="mt-2 text-xs text-stone-400">JPG, PNG, WEBP · max 2 Mo</p>
-                </x-admin.card>
+                ['Identité du site', 'Le nom et les textes qui présentent votre maison.', 'fa-pen', ['site_name', 'slogan', 'short_description']],
+                ['Coordonnées & réseaux', 'Les moyens de vous contacter et de suivre votre actualité.', 'fa-address-book', ['whatsapp', 'contact_email', 'address', 'instagram', 'zaady_instagram']],
+                ['Présentation', 'Les textes affichés sur la vitrine.', 'fa-align-left', ['about_text', 'victory_text']],
+            ] as [$title, $description, $icon, $keys])
+                <x-admin.form-section :title="$title" :description="$description" :icon="$icon">
+                    @foreach($keys as $key)
+                        @php $value = $settings->get($key)?->value; @endphp
+                        @if(in_array($key, ['short_description', 'about_text', 'victory_text']))
+                            <x-admin.textarea name="values[{{ $key }}]" :label="$fields[$key]" :value="$value" rows="4"/>
+                        @else
+                            <x-admin.input name="values[{{ $key }}]" :label="$fields[$key]" :value="$value"/>
+                        @endif
+                    @endforeach
+                </x-admin.form-section>
             @endforeach
         </div>
+        <div class="sgi-form-stack">
+            <x-admin.form-section title="Logo du site" description="Un logo partagé par la vitrine, l’administration et le favicon." icon="fa-image">
+                <x-admin.upload name="logo" id="settings-logo" label="Logo" :url="\App\Support\PublicMedia::url($settings->get('logo')?->value)" preview-id="settings-logo-preview" :settings-preview="true" :contain="true"/>
+            </x-admin.form-section>
+            <x-admin.form-section title="Image principale" description="Le visuel affiché à l’accueil de la vitrine." icon="fa-camera">
+                <x-admin.upload name="hero_image" id="settings-hero_image" label="Image hero" :url="\App\Support\PublicMedia::url($settings->get('hero_image')?->value)" preview-id="settings-hero_image-preview" :settings-preview="true"/>
+            </x-admin.form-section>
+        </div>
     </div>
+    <div class="sgi-form-actions"><x-admin.button type="submit" icon="fa-save">Enregistrer les paramètres</x-admin.button></div>
 </form>
 @endsection
+@push('scripts')
+    <script src="{{ asset('admin-sgi/settings.js') }}?v={{ filemtime(public_path('admin-sgi/settings.js')) }}" defer></script>
+@endpush

@@ -59,9 +59,10 @@ class AwardController extends Controller
 
     public function toggle(Award $award)
     {
-        $award->update(['statut' => ! $award->statut]);
+        $active = ! $award->statut;
+        $award->update(['statut' => $active]);
 
-        return back()->with('success', 'Statut modifié.');
+        return back()->with('success', $active ? 'Récompense activée.' : 'Récompense désactivée.');
     }
 
     private function data(Request $r): array

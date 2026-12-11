@@ -1,0 +1,98 @@
+/* Controls and modal proportions from SGI Hébergement (résidences / relogements). */
+body.admin-shell { --logement-primary:#5b5fc7; --logement-primary-dark:#4f52b2; --logement-primary-soft:#e8e9f9; --logement-heading:#252642; --logement-muted:#7b7f93; }
+.admin-shell .btn { display:inline-flex; align-items:center; justify-content:center; gap:7px; min-height:40px; padding:9px 16px; border:1px solid transparent; border-radius:6px; font-size:13px; font-weight:600; line-height:1.4; text-decoration:none; transition:background-color .15s,border-color .15s,box-shadow .15s; }
+.admin-shell .btn > i { margin:0!important; }
+.admin-shell .btn:hover { transform:none; }
+.admin-shell .btn:focus-visible,.admin-shell .sgi-file-input:focus-visible { outline:2px solid #9295dc; outline-offset:3px; }
+.admin-shell .btn-primary { background:#5b5fc7; border-color:#5b5fc7; color:#fff; box-shadow:0 3px 9px rgba(91,95,199,.2); }
+.admin-shell .btn-primary:hover,.admin-shell .btn-primary:focus { background:#4f52b2; border-color:#4f52b2; color:#fff; }
+.admin-shell .btn-light { background:#fff; border-color:#dce3eb; color:#526272; box-shadow:none; }
+.admin-shell .btn-light:hover { background:#f4f6f9; border-color:#cbd4df; }
+.admin-shell .btn-outline-primary { background:#fff; color:#5b5fc7; border-color:#d6d8f0; box-shadow:none; }
+.admin-shell .btn-outline-primary:hover { color:#4f52b2; background:#eeeefa; border-color:#aaade1; }
+.admin-shell .btn-outline-danger { background:#fff; color:#c64d59; border-color:#efd2d6; box-shadow:none; }
+.admin-shell .btn-outline-danger:hover { background:#fff1f2; color:#ae3542; border-color:#db9ba4; }
+.admin-shell .sgi-row-actions { gap:6px; }
+.admin-shell .sgi-row-actions .btn { width:34px; height:34px; min-height:34px; padding:0; border-radius:6px; }
+.admin-shell .sgi-row-actions .sgi-status-action { width:auto; min-width:105px; padding:0 10px; }
+.admin-shell .sgi-row-actions .sgi-status-action--enable { color:#278556; background:#eaf8f0; border-color:#bce8cd; }
+.admin-shell .sgi-row-actions .sgi-status-action--disable { color:#9d6c19; background:#fff8e9; border-color:#ecd5aa; }
+.admin-shell .sgi-field { margin:0 0 17px; min-width:0; }
+.admin-shell .sgi-field:last-child { margin-bottom:0; }
+.admin-shell .sgi-field > label,.admin-shell .sgi-field-label { display:block; color:#464775; font-size:13px; font-weight:600; line-height:1.5; margin:0 0 7px; }
+.admin-shell .sgi-field .form-control { width:100%; min-height:42px; height:auto; padding:10px 12px; background:#fff; color:#425466; border:1px solid #cfd7e2; border-radius:6px; box-shadow:none; font-family:inherit; font-size:13px; line-height:1.5; }
+.admin-shell .sgi-field textarea.form-control { min-height:112px; resize:vertical; }
+.admin-shell .sgi-field .form-control::placeholder { color:#9ba5b3; }
+.admin-shell .sgi-field .form-control:focus { border-color:#9295dc; box-shadow:0 0 0 3px rgba(91,95,199,.1); outline:none; }
+.admin-shell .sgi-field .form-control.is-invalid { border-color:#ce626c; }
+.admin-shell .sgi-field-help { display:block; color:#84919e; font-size:12px; line-height:1.5; margin-top:6px; }
+.admin-shell .sgi-form { margin:0; max-width:1100px; }
+.admin-shell .sgi-form--compact { max-width:760px; }
+.admin-shell .sgi-form-section { min-width:0; margin:0; border:1px solid #e4e9ef; border-radius:9px; background:#fff; overflow:hidden; }
+.admin-shell .sgi-section-heading { display:flex; align-items:flex-start; gap:10px; padding:16px 18px; border-bottom:1px solid #edf0f4; background:#f9fafc; }
+.admin-shell .sgi-section-heading h2 { margin:0; color:#30354e; font-size:14px; font-weight:700; line-height:1.5; }
+.admin-shell .sgi-section-heading p { margin:3px 0 0; color:#83909e; font-size:12px; line-height:1.5; }
+.admin-shell .sgi-section-icon { display:inline-flex; width:30px; height:30px; flex-shrink:0; align-items:center; justify-content:center; border-radius:7px; background:#e8e9f9; color:#5b5fc7; font-size:12px; }
+.admin-shell .sgi-section-body { padding:18px; }
+.admin-shell .sgi-form-grid { display:grid; grid-template-columns:minmax(0,1fr); gap:17px; }
+.admin-shell .sgi-form-grid--two { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.admin-shell .sgi-form-grid > .sgi-field { margin-bottom:0; }
+.admin-shell .sgi-grid-full { grid-column:1/-1; }
+.admin-shell .sgi-form-layout { display:grid; grid-template-columns:minmax(0,1.8fr) minmax(0,1fr); gap:20px; align-items:start; }
+.admin-shell .sgi-form-stack { display:grid; gap:18px; min-width:0; }
+.admin-shell .sgi-form-actions { display:flex; align-items:center; justify-content:flex-end; gap:9px; margin:20px 0 0; padding:16px 0 0; border-top:1px solid #e7ecf2; }
+.admin-shell .sgi-form-note { display:flex; gap:9px; padding:12px 14px; margin-bottom:17px; border:1px solid #dce9f7; border-radius:7px; background:#eef7ff; color:#527088; font-size:12px; line-height:1.6; }
+.admin-shell .sgi-form-note > i { margin-top:3px; color:#5b5fc7; }
+.admin-shell .sgi-switch { display:flex; align-items:center; justify-content:space-between; gap:18px; margin:0; padding:13px 14px; border:1px solid #e2e7ee; border-radius:7px; background:#f8f9fc; cursor:pointer; }
+.admin-shell .sgi-switch-copy strong { display:block; font-size:13px; font-weight:600; color:#464775; }
+.admin-shell .sgi-switch-copy small { display:block; margin-top:3px; font-size:12px; font-weight:400; color:#84919e; line-height:1.5; }
+.admin-shell .sgi-switch input[type=checkbox][role=switch] { appearance:none; position:relative; width:36px; height:21px; margin:0; flex:0 0 36px; border:1px solid #c3cbd8; border-radius:12px; background:#cbd3df; cursor:pointer; transition:background .15s; }
+.admin-shell .sgi-switch input[type=checkbox][role=switch]::before { content:''; position:absolute; top:2px; left:2px; height:15px; width:15px; border-radius:50%; background:#fff; box-shadow:0 1px 3px #0002; transition:transform .15s; }
+.admin-shell .sgi-switch input[type=checkbox][role=switch]:checked { background:#5b5fc7; border-color:#5b5fc7; }
+.admin-shell .sgi-switch input[type=checkbox][role=switch]:checked::before { transform:translateX(15px); }
+.admin-shell .sgi-switch input:focus-visible { outline:2px solid #9295dc; outline-offset:3px; }
+.admin-shell .sgi-image-preview { display:grid; position:relative; place-items:center; min-height:160px; padding:10px; margin-bottom:13px; border:1px solid #e4e9ef; border-radius:7px; background:#f7f9fb; overflow:hidden; }
+.admin-shell .sgi-image-preview img { display:block; width:100%; max-height:220px; object-fit:cover; border-radius:4px; }
+.admin-shell .sgi-image-preview img.hidden { display:none; }
+.admin-shell .sgi-image-preview--contain img { object-fit:contain; }
+.admin-shell .sgi-image-preview:has(img:not(.hidden)) .sgi-image-empty { display:none; }
+.admin-shell .sgi-image-empty { display:grid; justify-items:center; gap:9px; color:#a2adba; font-size:12px; }
+.admin-shell .sgi-image-empty i { font-size:25px; }
+.admin-shell .sgi-file-input,.admin-shell form[data-admin-form] input[type=file] { display:block; width:100%; max-width:100%; min-height:42px; padding:5px; border:1px solid #cfd7e2; border-radius:6px; background:#fff; color:#7b8794; font-size:12px; }
+.admin-shell .sgi-file-input::file-selector-button,.admin-shell input[type=file]::file-selector-button { margin-right:9px; padding:7px 9px; border:0; border-radius:4px; background:#eeeefa; color:#5b5fc7; font-family:inherit; font-size:12px; font-weight:600; cursor:pointer; }
+.admin-shell .sgi-gallery { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin-top:18px; }
+.admin-shell .sgi-gallery-item { overflow:hidden; border:1px solid #e4e9ef; border-radius:7px; background:#fff; }
+.admin-shell .sgi-gallery-item > img { display:block; width:100%; height:150px; object-fit:cover; }
+.admin-shell .sgi-gallery-actions { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:10px; }
+.admin-shell .sgi-gallery-upload { display:flex; align-items:end; gap:10px; flex-wrap:wrap; }
+.admin-shell .sgi-gallery-upload > .sgi-field { flex:1; min-width:200px; margin:0; }
+.admin-shell .sgi-form-gallery { margin-top:20px; }
+.admin-shell #admin-modal .modal-dialog { width:calc(100% - 40px); max-width:760px; margin:20px auto; min-height:calc(100% - 40px); }
+.admin-shell #admin-modal .modal-dialog.modal-md { max-width:560px; }
+.admin-shell #admin-modal .modal-dialog.modal-xl { max-width:1040px; }
+.admin-shell .sgi-dialog { display:flex; flex-direction:column; width:100%; max-height:calc(100dvh - 40px); border:0; border-radius:12px; background:#fff; box-shadow:0 18px 50px rgba(31,47,68,.22); overflow:hidden; }
+.admin-shell .sgi-dialog .modal-header { flex-shrink:0; display:flex; align-items:center; gap:15px; padding:18px 20px; border-bottom:1px solid #e7ecf2; background:#f8fafc; }
+.admin-shell .sgi-dialog-heading { display:flex; align-items:center; gap:12px; min-width:0; }
+.admin-shell .sgi-dialog-icon { display:inline-flex; align-items:center; justify-content:center; flex:0 0 42px; width:42px; height:42px; border-radius:10px; color:#5b5fc7; background:#e8e9f9; }
+.admin-shell .sgi-dialog-heading h5 { margin:0; color:#252642; font-size:15px; font-weight:700; line-height:1.5; }
+.admin-shell .sgi-dialog-heading small { display:block; margin-top:2px; color:#84919e; font-size:12px; line-height:1.5; }
+.admin-shell .sgi-dialog .modal-header .close { display:grid; place-items:center; flex-shrink:0; width:30px; height:30px; margin:0 0 0 auto; padding:0; border-radius:6px; background:transparent; color:#83909a; font-size:24px; line-height:1; }
+.admin-shell .sgi-dialog .modal-header .close:hover { background:#edf0f4; color:#526272; }
+.admin-shell .sgi-dialog .modal-body { flex:1 1 auto; min-height:0; max-height:none; overflow-x:hidden; overflow-y:auto; padding:20px; scrollbar-gutter:stable; }
+.admin-shell .sgi-dialog .modal-footer { flex-shrink:0; display:flex; align-items:center; justify-content:flex-end; gap:9px; padding:14px 20px; border-top:1px solid #e7ecf2; background:#fafbfd; }
+.admin-shell .sgi-dialog .modal-footer > * { margin:0; }
+.admin-shell .sgi-dialog .sgi-form { max-width:none; }
+.admin-shell #admin-modal .modal-md .sgi-form-section { border:0; border-radius:0; }
+.admin-shell #admin-modal .modal-md .sgi-section-body { padding:0; }
+.admin-shell .sgi-dialog .sgi-form-section:only-child { border:0; }
+.admin-shell .sgi-dialog .sgi-section-body { padding:16px; }
+.admin-shell .sgi-dialog .sgi-section-heading { padding:13px 16px; }
+.admin-shell .select2-container--bootstrap4 .select2-selection { border:1px solid #cfd7e2; border-radius:6px; min-height:42px; font-size:13px; }
+.admin-shell .select2-container--bootstrap4 .select2-selection--single .select2-selection__rendered { color:#425466; line-height:40px; padding-left:12px; }
+.admin-shell .select2-container--bootstrap4 .select2-selection--single .select2-selection__arrow { height:40px; }
+.admin-shell .select2-container--bootstrap4.select2-container--focus .select2-selection { border-color:#9295dc; box-shadow:0 0 0 3px rgba(91,95,199,.1); }
+.admin-shell .admin-button-loading::after { border-top-color:#5b5fc7; }
+.admin-shell .btn-primary.admin-button-loading::after { border-top-color:#fff; }
+.admin-shell .admin-spinner { border-top-color:#5b5fc7; }
+@media(max-width:800px) { .admin-shell .sgi-form-layout { grid-template-columns:minmax(0,1fr); } .admin-shell .sgi-gallery { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:575px) { .admin-shell .sgi-form-grid--two { grid-template-columns:minmax(0,1fr); } .admin-shell #admin-modal .modal-dialog { width:calc(100% - 20px); margin:10px auto; min-height:calc(100% - 20px); } .admin-shell .sgi-dialog { max-height:calc(100dvh - 20px); } .admin-shell .sgi-dialog .modal-header,.admin-shell .sgi-dialog .modal-body,.admin-shell .sgi-dialog .modal-footer { padding:14px; } .admin-shell .sgi-dialog-heading h5 { font-size:14px; } .admin-shell .sgi-dialog-icon { flex-basis:36px; width:36px; height:36px; } .admin-shell .sgi-form-actions .btn { flex:1; } .admin-shell .sgi-section-body { padding:15px; } }

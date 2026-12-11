@@ -1,0 +1,23 @@
+/* About sections and awards share the order dialog's summary and section cards. */
+.admin-shell .sgi-content-form .sgi-order-summary { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.admin-shell .sgi-content-fields { min-width: 0; padding: 16px; }
+.admin-shell .sgi-content-fields > .sgi-field { margin-bottom: 0; }
+.admin-shell .sgi-content-form .sgi-image-preview { min-height: 180px; }
+.admin-shell .sgi-content-form .sgi-image-preview img { max-height: 200px; object-fit: contain; }
+.admin-shell .sgi-content-form .sgi-switch { align-items: flex-start; gap: 12px; }
+.admin-shell .sgi-content-form .sgi-switch input { margin-top: 3px; }
+.admin-shell :is(#datatable-about-sections, #datatable-awards) .sgi-thumb { width: 40px; height: 40px; border-radius: 10px; }
+.admin-shell :is(#datatable-about-sections, #datatable-awards) .logement-crud-identity { max-width: 360px; }
+.admin-shell :is(#datatable-about-sections, #datatable-awards) .logement-crud-identity > div { min-width: 0; }
+.admin-shell :is(#datatable-about-sections, #datatable-awards) .logement-crud-identity strong { overflow-wrap: anywhere; }
+.admin-shell #datatable-about-sections .sgi-excerpt, .admin-shell #datatable-awards .sgi-content-excerpt { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; line-height: 1.6; }
+.admin-shell #datatable-about-sections .sgi-excerpt { margin: 0; }
+.admin-shell :is(#datatable-about-sections, #datatable-awards) td[data-label="Statut"], .admin-shell :is(#datatable-about-sections, #datatable-awards) td[data-label="Actions"] { white-space: nowrap; }
+@media (max-width: 800px) {
+    .admin-shell .sgi-content-form .sgi-order-summary-item:nth-child(2) { border-right: 1px solid #e3e8ed; }
+}
+@media (max-width: 575px) {
+    .admin-shell .sgi-content-form .sgi-order-summary { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+    .admin-shell .sgi-content-form .sgi-order-summary-item, .admin-shell .sgi-content-form .sgi-order-summary-item:nth-child(2) { border-right: 0; }
+    .admin-shell .sgi-content-fields { padding: 14px; }
+}

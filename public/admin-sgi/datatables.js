@@ -1,6 +1,7 @@
 /* Same jQuery DataTables 1.10 / Bootstrap 4 stack as SGI logements. */
 jQuery(function ($) {
-    $('table[data-admin-datatable]').each(function () {
+    function enhance(root = document) {
+    $(root).find('table[data-admin-datatable]').each(function () {
         if ($.fn.DataTable.isDataTable(this)) return;
         const table = this;
         // DataTables generates its own empty state; colspan placeholders are not data.
@@ -33,4 +34,12 @@ jQuery(function ($) {
         // Do not cache a detached page: row actions are handled by delegated events.
         $(table).on('draw.dt', function () { $(table).find('[data-admin-modal]').attr('data-datatable-action', 'true'); });
     });
+    }
+    document.addEventListener('admin:page-updated', event => enhance(event.detail.root));
+    document.addEventListener('admin:before-page-replace', event => {
+        $(event.detail.root).find('table[data-admin-datatable]').each(function () {
+            if ($.fn.DataTable.isDataTable(this)) $(this).DataTable().destroy();
+        });
+    });
+    enhance();
 });

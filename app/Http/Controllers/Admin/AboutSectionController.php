@@ -59,9 +59,10 @@ class AboutSectionController extends Controller
 
     public function toggle(AboutSection $about_section)
     {
-        $about_section->update(['statut' => ! $about_section->statut]);
+        $active = ! $about_section->statut;
+        $about_section->update(['statut' => $active]);
 
-        return back()->with('success', 'Statut modifié.');
+        return back()->with('success', $active ? 'Section activée.' : 'Section désactivée.');
     }
 
     private function data(Request $r): array

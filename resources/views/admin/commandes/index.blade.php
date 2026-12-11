@@ -11,7 +11,7 @@
 <td data-label="Date" data-order="{{ $item->created_at->timestamp }}">{{ $item->created_at->format('d/m/Y H:i') }}</td>
 <td data-label="Urgence">@if($item->urgence)<span class="logement-crud-badge sgi-badge-warning">Urgente</span>@else<span class="text-muted">Normale</span>@endif</td>
 <td data-label="Statut"><x-admin.badge :status="$item->statut"/></td>
-<td data-label="Actions"><div class="sgi-row-actions"><a href="{{ route('admin.commandes.show',$item) }}" data-admin-modal data-modal-title="Commandes #{{ $item->id }}" data-modal-size="modal-xl" class="btn btn-outline-primary btn-sm" aria-label="Voir les détails" title="Voir les détails"><i class="fas fa-eye" aria-hidden="true"></i></a></div></td></tr>
+<td data-label="Actions"><div class="sgi-row-actions"><a href="{{ route('admin.commandes.show',$item) }}" data-admin-modal data-modal-title="Commande #{{ $item->id }}" data-modal-size="modal-xl" class="btn btn-outline-primary btn-sm" aria-label="Voir les détails" title="Voir les détails"><i class="fas fa-eye" aria-hidden="true"></i></a></div></td></tr>
 @empty<tr><td colspan="7"><i class="fas fa-shopping-bag d-block mb-2" aria-hidden="true"></i>Aucun résultat à afficher.</td></tr>@endforelse</tbody></x-admin.table>
 
 </div>

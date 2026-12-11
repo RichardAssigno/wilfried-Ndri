@@ -6,8 +6,10 @@ use App\Http\Controllers\Controller;
 use App\Models\AboutSection;
 use App\Models\Award;
 use App\Models\Setting;
+use App\Models\Styliste;
 use App\Models\Temoignage;
 use App\Support\PublicMedia;
+use App\Support\StorefrontHeader;
 use Illuminate\Http\JsonResponse;
 
 class ContentController extends Controller
@@ -42,9 +44,9 @@ class ContentController extends Controller
 
     public function settings(): JsonResponse
     {
-        $values = Setting::publicValues();
+        $values = StorefrontHeader::values(Setting::publicValues());
 
-        foreach (['hero_image', 'logo', 'favicon'] as $key) {
+        foreach (['hero_image', 'hero_video', 'logo', 'favicon'] as $key) {
             if (isset($values[$key])) {
                 $values[$key] = $this->media($values[$key]);
             }
@@ -73,6 +75,27 @@ class ContentController extends Controller
             ->latest('annee')
             ->get()
             ->each(fn ($item) => $item->image = $this->media($item->image));
+
+        return $this->publicResponse($items);
+    }
+
+    public function stylistes(): JsonResponse
+    {
+        $items = Styliste::where('statut', true)
+            ->orderBy('ordre')->orderBy('id')->get()
+            ->map(fn (Styliste $styliste) => [
+                'id' => $styliste->id,
+                'nom' => $styliste->nom,
+                'fonction' => $styliste->fonction,
+                'presentation' => $styliste->presentation,
+                'histoire' => $styliste->histoire,
+                'specialites' => $styliste->specialites,
+                'citation' => $styliste->citation,
+                'localisation' => $styliste->localisation,
+                'photo' => $this->media($styliste->photo),
+                'instagram' => $styliste->instagram,
+                'site_web' => $styliste->site_web,
+            ]);
 
         return $this->publicResponse($items);
     }

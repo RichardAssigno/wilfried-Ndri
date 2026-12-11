@@ -16,3 +16,4 @@ Route::get('/temoignages', [ContentController::class, 'temoignages']);
 Route::get('/settings', [ContentController::class, 'settings']);
 Route::get('/about-sections', [ContentController::class, 'aboutSections']);
 Route::get('/awards', [ContentController::class, 'awards']);
+Route::get('/stylistes', [ContentController::class, 'stylistes']);

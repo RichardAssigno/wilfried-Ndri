@@ -1,0 +1,26 @@
+/* Vitraux collection photograph, scoped to the administration sign-in page. */
+body.admin-shell.admin-login {
+    min-height: 100vh;
+    min-height: 100svh;
+    padding: 32px 24px;
+    background-color: #3e402b;
+    background-image: linear-gradient(110deg, rgba(16, 21, 19, .5), rgba(16, 21, 19, .28)), url('../images/instagram/vitraux-collection.webp');
+    background-position: center top;
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+.admin-login .admin-login-panel {
+    margin: 0;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, .3);
+    border-radius: 12px;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, .32);
+}
+
+@media (max-width: 575px) {
+    body.admin-shell.admin-login {
+        padding: 24px 16px;
+        background-position: 54% center;
+    }
+}

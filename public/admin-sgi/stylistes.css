@@ -1,0 +1,5 @@
+.admin-shell #datatable-stylistes .sgi-thumb { width: 40px; height: 40px; border-radius: 10px; }
+.admin-shell #datatable-stylistes .sgi-excerpt { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; margin: 0; line-height: 1.6; }
+.admin-shell #datatable-stylistes td[data-label="Statut"], .admin-shell #datatable-stylistes td[data-label="Actions"] { white-space: nowrap; }
+.admin-shell .sgi-styliste-form .sgi-image-preview img { width: 144px; height: 180px; max-height: none; object-fit: cover; border-radius: 8px; }
+.admin-shell .sgi-styliste-remove { display: flex; align-items: center; gap: 8px; margin: 12px 0 0; color: #647382; font-size: 12px; }

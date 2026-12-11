@@ -50,9 +50,10 @@ class CategoryController extends Controller
 
     public function toggle(Category $category)
     {
-        $category->update(['statut' => ! $category->statut]);
+        $active = ! $category->statut;
+        $category->update(['statut' => $active]);
 
-        return back()->with('success', 'Statut modifié.');
+        return back()->with('success', $active ? 'Catégorie activée.' : 'Catégorie désactivée.');
     }
 
     private function data(Request $r, ?Category $item = null): array

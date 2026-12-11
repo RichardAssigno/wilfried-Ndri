@@ -1,0 +1,58 @@
+/* Detail cards and summary strip follow SGI Hébergement's occupant dialogs. */
+.admin-shell .sgi-order-detail { color: #425466; }
+.admin-shell .sgi-order-summary { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; padding: 16px 12px; margin-bottom: 20px; border: 1px solid #e2e8ee; border-radius: 10px; background: #f7f9fb; }
+.admin-shell .sgi-order-summary-item { display: flex; align-items: center; gap: 10px; min-width: 0; padding: 0 10px; border-right: 1px solid #e3e8ed; }
+.admin-shell .sgi-order-summary-item:last-child { border-right: 0; }
+.admin-shell .sgi-order-summary-icon { display: grid; place-items: center; flex: 0 0 34px; width: 34px; height: 34px; border-radius: 7px; color: #5b5fc7; background: #e8e9f9; }
+.admin-shell .sgi-order-summary-item > div { min-width: 0; }
+.admin-shell .sgi-order-summary-item small { display: block; margin-bottom: 5px; color: #84919e; font-size: 10px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
+.admin-shell .sgi-order-summary-item strong, .admin-shell .sgi-order-summary-item time { display: block; color: #354555; font-size: 13px; font-weight: 600; overflow-wrap: anywhere; }
+.admin-shell .sgi-order-layout { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(260px, 1fr); gap: 20px; align-items: start; }
+.admin-shell .sgi-order-stack { display: grid; gap: 18px; min-width: 0; }
+.admin-shell .sgi-order-card { min-width: 0; overflow: hidden; border: 1px solid #e0e6ec; border-radius: 10px; background: #fff; box-shadow: 0 4px 14px rgba(40, 64, 90, .04); }
+.admin-shell .sgi-order-card--client { border-top: 3px solid #5b5fc7; }
+.admin-shell .sgi-order-heading { display: flex; align-items: center; gap: 10px; padding: 14px 16px; border-bottom: 1px solid #edf0f3; background: #f8fafc; }
+.admin-shell .sgi-order-heading > span { display: grid; place-items: center; flex: 0 0 30px; width: 30px; height: 30px; border-radius: 7px; color: #5b5fc7; background: #e8e9f9; }
+.admin-shell .sgi-order-heading h2 { margin: 0; color: #30354e; font-size: 14px; font-weight: 700; line-height: 1.5; }
+.admin-shell .sgi-order-heading p { margin: 2px 0 0; color: #83909e; font-size: 12px; line-height: 1.5; }
+.admin-shell .sgi-order-client { display: flex; align-items: center; gap: 12px; padding: 18px 16px; }
+.admin-shell .sgi-order-avatar { display: grid; place-items: center; flex: 0 0 48px; width: 48px; height: 48px; border: 3px solid #f1f2fb; border-radius: 50%; color: #5b5fc7; background: #e8e9f9; font-size: 16px; font-weight: 700; }
+.admin-shell .sgi-order-client strong { display: block; color: #2f3f4d; font-size: 15px; font-weight: 700; overflow-wrap: anywhere; }
+.admin-shell .sgi-order-client small { display: block; margin-top: 3px; color: #84919d; font-size: 12px; }
+.admin-shell .sgi-order-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 20px; padding: 18px 16px; margin: 0; }
+.admin-shell .sgi-order-fields--contact { border-top: 1px solid #edf0f3; background: #fbfcfd; }
+.admin-shell .sgi-order-fields > div { min-width: 0; }
+.admin-shell .sgi-order-fields dt { margin: 0 0 6px; color: #84919e; font-size: 10px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
+.admin-shell .sgi-order-fields dt i { margin-right: 5px; }
+.admin-shell .sgi-order-fields dd { margin: 0; color: #435463; font-size: 13px; font-weight: 600; line-height: 1.5; overflow-wrap: anywhere; }
+.admin-shell .sgi-order-fields dd a { color: #4f52b2; }
+.admin-shell .sgi-order-message { padding: 18px 16px; margin: 0; color: #617080; font-size: 13px; line-height: 1.75; white-space: pre-line; overflow-wrap: anywhere; }
+.admin-shell .sgi-order-treatment { padding: 18px 16px; margin: 0; }
+.admin-shell .sgi-order-treatment .btn { width: 100%; margin-top: 18px; }
+.admin-shell .sgi-order-actions { display: grid; gap: 10px; padding: 16px; }
+.admin-shell .sgi-order-actions .btn { width: 100%; }
+.admin-shell .sgi-order-priority { display: inline-flex; align-items: center; gap: 5px; padding: 4px 9px; border-radius: 20px; color: #647382; background: #e9eef3; font-size: 12px; font-weight: 600; }
+.admin-shell .sgi-order-priority--urgent { color: #a76a17; background: #fff2d9; }
+.admin-shell .sgi-order-summary .sgi-badge { font-size: 12px; }
+@media (max-width: 800px) {
+    .admin-shell .sgi-order-layout { grid-template-columns: minmax(0, 1fr); }
+    .admin-shell .sgi-order-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 8px; }
+    .admin-shell .sgi-order-summary-item:nth-child(2) { border-right: 0; }
+}
+@media (max-width: 575px) {
+    .admin-shell .sgi-order-summary { padding: 14px 6px; margin-bottom: 16px; }
+    .admin-shell .sgi-order-summary-item { gap: 7px; padding: 0 6px; }
+    .admin-shell .sgi-order-summary-icon { flex-basis: 28px; width: 28px; height: 28px; font-size: 12px; }
+    .admin-shell .sgi-order-summary-item strong, .admin-shell .sgi-order-summary-item time { font-size: 12px; }
+    .admin-shell .sgi-order-fields { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+    .admin-shell .sgi-order-heading, .admin-shell .sgi-order-fields, .admin-shell .sgi-order-treatment, .admin-shell .sgi-order-message { padding: 14px; }
+}
+@media print {
+    .admin-shell .sgi-order-layout { display: block; }
+    .admin-shell .sgi-order-card { margin-bottom: 14px; box-shadow: none; break-inside: avoid; }
+    body.modal-open:has(.sgi-order-detail) .admin-main, body.modal-open:has(.sgi-order-detail) .modal-backdrop { display: none !important; }
+    body.modal-open:has(.sgi-order-detail) #admin-modal { position: static; overflow: visible; }
+    body.modal-open:has(.sgi-order-detail) #admin-modal .modal-dialog { width: 100%; max-width: none; min-height: 0; margin: 0; }
+    body.modal-open:has(.sgi-order-detail) #admin-modal .sgi-dialog, body.modal-open:has(.sgi-order-detail) #admin-modal .modal-body { max-height: none; overflow: visible; box-shadow: none; }
+    body.modal-open:has(.sgi-order-detail) #admin-modal .close, body.modal-open:has(.sgi-order-detail) #admin-modal .modal-footer { display: none; }
+}

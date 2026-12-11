@@ -72,3 +72,14 @@
 .admin-shell .sgi-loading { display:flex; min-height:160px; justify-content:center; align-items:center; gap:12px; color:#7b8794; }
 @media(max-width:767px) { .admin-shell .modal-dialog,.admin-shell .modal-dialog.modal-lg,.admin-shell .modal-dialog.modal-xl { max-width:calc(100% - 20px); margin:10px auto; } .admin-shell .logement-crud-modal .modal-body { max-height:calc(100dvh - 180px); padding:16px; } .admin-shell .sgi-table { min-width:700px; } .admin-shell .sgi-table-footer { flex-wrap:wrap; } .admin-shell .sgi-filters { padding:16px; } }
 @media print { body.modal-open .admin-main { display:none; } body.modal-open #admin-modal { position:static; overflow:visible; } body.modal-open .modal-dialog { max-width:none!important; } body.modal-open .modal-body { max-height:none!important; overflow:visible!important; } .modal-footer,.modal-header .close,.modal-backdrop { display:none!important; } }
+
+/* Explicit category status actions, alongside compact edit/delete controls. */
+.admin-shell .sgi-row-actions .sgi-status-action { width: auto; min-width: 105px; gap: 6px; padding: 0 10px; border: 1px solid; border-radius: 6px; font-size: 12px; font-weight: 600; white-space: nowrap; }
+.admin-shell .sgi-row-actions .sgi-status-action--enable { color: #278556; background: #eaf8f0; border-color: #bce8cd; }
+.admin-shell .sgi-row-actions .sgi-status-action--enable:hover { color: #1d6842; background: #d8f2e3; }
+.admin-shell .sgi-row-actions .sgi-status-action--disable { color: #9d6c19; background: #fff8e9; border-color: #ecd5aa; }
+.admin-shell .sgi-row-actions .sgi-status-action--disable:hover { color: #805514; background: #fff0ce; }
+/* Testimonials use the same identity and action proportions as categories. */
+.admin-shell #datatable-temoignages .sgi-thumb { width:40px; height:40px; border-radius:10px; }
+.admin-shell #datatable-temoignages .sgi-excerpt { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; line-clamp:2; overflow:hidden; margin:0; line-height:1.6; }
+.admin-shell #datatable-temoignages td[data-label="Statut"],.admin-shell #datatable-temoignages td[data-label="Actions"] { white-space:nowrap; }

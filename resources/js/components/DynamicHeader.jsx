@@ -2,13 +2,7 @@ import { Menu, X } from 'lucide-react';
 import { Link, NavLink } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 import { useSiteContent } from '../SiteContentContext';
-
-const links = [
-  ['/', 'Accueil'],
-  ['/a-propos', 'À propos'],
-  ['/collections', 'Collections'],
-  ['/contact', 'Contact'],
-];
+import StorefrontLink, { safeHeaderUrl } from './StorefrontLink';
 
 function Brand({ settings }) {
   if (settings.logo) {
@@ -20,7 +14,7 @@ function Brand({ settings }) {
   return (
     <>
       <span>{name}</span>
-      <small>OFFICIEL</small>
+      {settings.header_brand_subtitle && <small>{settings.header_brand_subtitle}</small>}
     </>
   );
 }
@@ -29,6 +23,9 @@ export default function DynamicHeader() {
   const { settings } = useSiteContent();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const links = ['home', 'about', 'collections', 'contact']
+    .map(key => [settings[`header_${key}_url`], settings[`header_${key}_label`], key])
+    .filter(([to, label]) => label && safeHeaderUrl(to));
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 28);
@@ -45,12 +42,10 @@ export default function DynamicHeader() {
           <Brand settings={settings} />
         </Link>
         <nav className={open ? 'nav open' : 'nav'} aria-label="Navigation principale">
-          {links.map(([to, label]) => (
-            <NavLink key={to} to={to} onClick={() => setOpen(false)} className={({ isActive }) => isActive ? 'active' : ''}>
-              {label}
-            </NavLink>
-          ))}
-          <Link className="nav-cta" to="/commande" onClick={() => setOpen(false)}>Commander</Link>
+          {links.map(([to, label, key]) => /^\/(?!\/)/.test(to) ? (
+            <NavLink key={key} to={to} onClick={() => setOpen(false)} className={({ isActive }) => isActive ? 'active' : ''}>{label}</NavLink>
+          ) : <StorefrontLink key={key} to={to} onClick={() => setOpen(false)}>{label}</StorefrontLink>)}
+          {settings.header_cta_label && <StorefrontLink className="nav-cta" to={settings.header_cta_url} onClick={() => setOpen(false)}>{settings.header_cta_label}</StorefrontLink>}
         </nav>
         <button className="menu-toggle" onClick={() => setOpen(!open)} aria-label="Menu">
           {open ? <X /> : <Menu />}

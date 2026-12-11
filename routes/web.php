@@ -11,7 +11,11 @@ use App\Http\Controllers\Admin\ModeleController;
 use App\Http\Controllers\Admin\ModeleImageController;
 use App\Http\Controllers\Admin\ProfileController;
 use App\Http\Controllers\Admin\SettingController;
+use App\Http\Controllers\Admin\StorefrontHeaderController;
+use App\Http\Controllers\Admin\HeaderMediaController;
+use App\Http\Controllers\Admin\StylisteController;
 use App\Http\Controllers\Admin\TemoignageController;
+use App\Http\Controllers\Admin\TopbarController;
 use App\Http\Controllers\PublicMediaController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
@@ -29,6 +33,8 @@ Route::middleware('guest')->group(function () {
 
 Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+    Route::view('/guide', 'admin.guide.index')->name('guide.index');
+    Route::get('/topbar', TopbarController::class)->name('topbar');
     Route::post('/logout', [AuthController::class, 'destroy'])->name('logout');
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::put('/profile', [ProfileController::class, 'update'])->name('profile.update');
@@ -48,6 +54,14 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(fun
     Route::patch('about-sections/{about_section}/toggle', [AboutSectionController::class, 'toggle'])->name('about-sections.toggle');
     Route::resource('awards', AwardController::class)->except('show');
     Route::patch('awards/{award}/toggle', [AwardController::class, 'toggle'])->name('awards.toggle');
+    Route::resource('stylistes', StylisteController::class)->except('show');
+    Route::patch('stylistes/{styliste}/toggle', [StylisteController::class, 'toggle'])->name('stylistes.toggle');
+    Route::get('en-tete', [StorefrontHeaderController::class, 'edit'])->name('storefront-header.edit');
+    Route::get('en-tete/medias', [HeaderMediaController::class, 'index'])->name('header-media.index');
+    Route::post('en-tete/medias', [HeaderMediaController::class, 'store'])->name('header-media.store');
+    Route::patch('en-tete/medias/{headerMedia}/activer', [HeaderMediaController::class, 'activate'])->name('header-media.activate');
+    Route::delete('en-tete/medias/{headerMedia}', [HeaderMediaController::class, 'destroy'])->name('header-media.destroy');
+    Route::post('en-tete', [StorefrontHeaderController::class, 'update'])->name('storefront-header.update');
     Route::get('settings', [SettingController::class, 'edit'])->name('settings.edit');
     Route::post('settings', [SettingController::class, 'update'])->name('settings.update');
 });

@@ -1,0 +1,14 @@
+.admin-shell .admin-button-loading { position: relative; color: transparent !important; pointer-events: none !important; cursor: wait !important; }
+.admin-shell .admin-button-loading > * { visibility: hidden; }
+.admin-shell .admin-button-loading::after { content: ''; position: absolute; width: 16px; height: 16px; left: 50%; top: 50%; margin: -8px 0 0 -8px; border: 2px solid #cbd5e1; border-top-color: #4a89dc; border-radius: 50%; animation: admin-button-spin .65s linear infinite; visibility: visible; }
+.admin-shell .btn-primary.admin-button-loading::after, .admin-shell .btn-danger.admin-button-loading::after { border-color: rgba(255,255,255,.4); border-top-color: #fff; }
+.swal2-container { z-index: 20000 !important; }
+.admin-shell .swal2-popup { font-family: 'Source Sans Pro', ui-sans-serif, system-ui, sans-serif; border-radius: 12px; }
+.admin-shell .swal2-title { font-size: 1.25rem; line-height: 1.4; }
+.admin-shell .swal2-html-container { font-size: .95rem; white-space: pre-line; }
+.admin-shell .swal2-actions button { border-radius: 6px; font-size: .9rem; }
+@keyframes admin-button-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .admin-shell .admin-button-loading::after { animation-duration: 1.5s; } }
+
+.sgi-upload-progress { padding: .75rem 1rem; margin-bottom: 1rem; color: #475569; background: #f1f5f9; border-radius: 8px; font-size: .9rem; }
+.swal2-html-container { white-space: pre-line; }

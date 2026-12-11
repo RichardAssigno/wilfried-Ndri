@@ -27,6 +27,8 @@ class UpdateSiteSettingsRequest extends FormRequest
             'logo.image' => 'Le logo doit être une image valide.',
             'logo.mimes' => 'Le logo doit être au format JPG, PNG ou WEBP.',
             'logo.max' => 'Le logo ne doit pas dépasser 2 Mo.',
+            'logo.uploaded' => 'Le serveur a refusé le logo pendant l’envoi. Vérifiez la taille du fichier et les limites d’envoi de l’hébergement.',
+            'hero_image.uploaded' => 'Le serveur a refusé l’image principale pendant l’envoi. Vérifiez la taille du fichier et les limites d’envoi de l’hébergement.',
         ];
     }
 }
